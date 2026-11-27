@@ -1,0 +1,59 @@
+JIDU OpenWrt Installation - Simple Step-by-Step Guide
+For JIDU6811 and JIDU6911 | Windows 10/11, 64-bit
+=====================================================
+
+PLEASE READ THIS FIRST
+This changes the router software. The installer does NOT back up the original Jio firmware. If something goes wrong during flashing, recovery may need UART repair. If you are not comfortable with that risk, stop before starting.
+
+The installer is for ONE router at a time. Check the model printed on the label. Use only that model's launcher. Do not run both at once.
+
+WHAT YOU NEED
+- The JIDU router and its correct power adapter.
+- One Ethernet cable.
+- A Windows 10/11, 64-bit PC with administrator access.
+- The JIDU stock router admin password that you created during its stock setup.
+- Internet access during the initial software setup. The package already contains the firmware images; it downloads Python or the helper dependency only if needed.
+
+YOUR PASSWORDS ARE NOT BUILT INTO THIS PACKAGE
+The two launcher files contain no personal password, Windows login password, Airtel Wi-Fi password, or private key. The router admin password is requested only if needed, through a hidden prompt. It is not written into the package. If the password is wrong, the error message hides it too. This package creates a separate SSH key under the keys folder when first run; that key is not a password. Keep it private.
+
+The helper source includes a fixed vendor value used by its separate stock-backup archive feature. It is not taken from your conversation or computer. This installer does not run that backup feature.
+
+PART A - GET READY
+1. Extract the complete ZIP. Open the extracted folder. Do not run a file while it is still inside the ZIP.
+2. Keep the extracted folder together. Do not move one launcher out of it.
+3. Connect the PC to the internet. Leave the JIDU disconnected from the PC for now.
+4. Double-click the correct launcher:
+   - Label says JIDU6811: Run-JIDU6811.cmd
+   - Label says JIDU6911: Run-JIDU6911.cmd
+   The red-box PowerShell files are also the correct model-specific launchers. The Run-... files are the simpler way to start them.
+5. If Windows asks whether to allow changes, choose Yes. The installer needs this permission for the router's temporary setup connection. If you choose No, it stops.
+6. On first use, the installer may download Python and a small helper program. It keeps them inside this folder and checks the Python installer signature. If a key-creation window appears, press Enter twice to leave the key passphrase blank. The key is saved inside this package folder.
+7. Wait while it says it is preparing Python and checking firmware. If this part fails, the router has not been flashed. Keep internet connected and ask for help with the full error text.
+
+PART B - CONNECT THE JIDU
+8. Make sure the stock setup wizard has already been completed. If it appears, finish it and note the admin password. The stock address is usually 192.168.31.1. The installer asks for this address; press Enter to accept the displayed default if that is the address you use. If you do not know it, stop and ask rather than guess.
+9. When the installer asks you to connect the JIDU, disconnect it from Airtel and every other router. Keep the JIDU's power adapter connected.
+10. Plug one end of the Ethernet cable into the PC. Plug the other end into ONE YELLOW LAN port on the JIDU. Leave the BLUE WAN port empty. Do not use the USB port.
+11. Turn OFF Wi-Fi on the PC. Keep Ethernet on. Leave the PC's Ethernet setting at “Obtain an IP address automatically” (DHCP). The installer checks these conditions and stops if they are not met.
+12. Look at the router label and screen. Type the confirmation word only if the model shown is exactly the one you intend to install. If unsure, cancel/close the window before the flash begins and ask for help.
+
+PART C - FLASH AND WAIT
+13. If asked for “Router admin password,” type the JIDU's stock admin password. Nothing will show as you type. Press Enter. Do not enter the Windows password or Airtel Wi-Fi password.
+14. The installer asks for more confirmation before writing. Read each line. It clearly says the backup is skipped. If you continue, you are agreeing to flash without a stock backup. Stop if you did not mean to accept that.
+15. Once it says the flasher is starting, do not unplug power or Ethernet, close the window, change network settings, or start another installer. Wait for the success message; this can take several minutes.
+
+PART D - FIRST OPENWRT LOGIN
+16. After success, keep the PC plugged into the same yellow LAN port and keep Wi-Fi off.
+17. Open a browser and go to http://192.168.1.1
+18. Set a strong OpenWrt root password immediately. A fresh install starts without one.
+19. This installer installs the basic OpenWrt system only. It does not set up your Wi-Fi name/password, Airtel access point or repeater connection, NAS, or phone tethering. Configure those separately after the basic router is working. Do not change the management IP during this first login.
+
+IF THE INSTALLER STOPS
+- Before it says the flasher is starting: most checks are preparation only. The router has not been flashed. Save the complete error message and ask for help.
+- After flashing starts or if the result is unclear: leave the router powered and connected. Do not reset it, unplug it, change its IP, or retry. Take a clear photo of the entire PowerShell window and ask for help first.
+- If the browser cannot reach 192.168.1.1 after success: keep the cable connected and Wi-Fi off. Follow the message to renew the PC's Ethernet address. Do not change the router IP yet.
+- The installer does not send errors to an AI or support service. You can share the error text with your helper, who can research it.
+
+TO INSTALL YOUR OTHER JIDU
+After this router is finished, repeat the guide from the beginning for the other router. Select the launcher matching that router's label. Flash one JIDU at a time.
